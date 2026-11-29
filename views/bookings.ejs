@@ -1,0 +1,62 @@
+<%- include('partials/head') %>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+    <%- include('partials/nav') %>
+    <main class="container mx-auto px-4 py-8 max-w-4xl">
+      <h2 class="text-3xl text-red-500 font-bold text-center mb-8">
+        My Bookings
+      </h2>
+
+      <% if (bookings.length === 0) { %>
+        <div class="bg-white rounded-lg shadow-md p-10 text-center max-w-lg mx-auto">
+          <p class="text-xl text-gray-600 mb-4">You have no bookings yet.</p>
+          <a
+            href="/"
+            class="inline-block bg-red-500 text-white py-2 px-6 rounded-lg hover:bg-red-600 transition duration-300"
+          >
+            Browse Homes
+          </a>
+        </div>
+      <% } else { %>
+        <div class="space-y-4">
+          <% bookings.forEach(booking => { %>
+            <div class="bg-white rounded-xl shadow-md p-5 flex flex-col sm:flex-row gap-5 items-center justify-between">
+              <div class="flex items-center gap-4 w-full sm:w-auto">
+                <img
+                  src="<%= booking.home.photoUrl %>"
+                  alt="<%= booking.home.houseName %>"
+                  class="w-24 h-24 object-cover rounded-lg flex-shrink-0"
+                />
+                <div>
+                  <h3 class="text-xl font-semibold text-gray-800">
+                    <a href="/homes/<%= booking.home.id %>" class="hover:text-red-500">
+                      <%= booking.home.houseName %>
+                    </a>
+                  </h3>
+                  <p class="text-sm text-gray-600"><%= booking.home.location %></p>
+                  <p class="text-sm text-gray-700 mt-1">
+                    Guest: <span class="font-medium"><%= booking.guestName %></span> (<%= booking.guests %> guests)
+                  </p>
+                  <p class="text-sm text-gray-600">
+                    <%= booking.checkIn %> &rarr; <%= booking.checkOut %>
+                  </p>
+                </div>
+              </div>
+              <div class="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-3">
+                <p class="text-xl font-bold text-red-500">₹<%= booking.totalPrice %></p>
+                <form action="/bookings/delete/<%= booking.id %>" method="POST">
+                  <button
+                    type="submit"
+                    class="bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded-md text-sm font-medium transition duration-300"
+                  >
+                    Cancel Booking
+                  </button>
+                </form>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </main>
+  </body>
+</html>

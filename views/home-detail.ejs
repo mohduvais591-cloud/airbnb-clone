@@ -1,0 +1,105 @@
+<%- include('partials/head') %>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+    <%- include('partials/nav') %>
+    <main class="container mx-auto px-4 py-8 max-w-5xl">
+      <div class="mb-4">
+        <a href="/" class="text-red-500 hover:underline font-medium">&larr; Back to all homes</a>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2">
+          <img
+            src="<%= home.photoUrl %>"
+            alt="<%= home.houseName %>"
+            class="w-full h-72 md:h-full object-cover"
+          />
+          <div class="p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start gap-2 mb-2">
+                <h1 class="text-3xl font-bold text-gray-800"><%= home.houseName %></h1>
+                <span class="bg-yellow-100 text-yellow-800 text-sm font-semibold px-3 py-1 rounded">
+                  ★ <%= home.rating %>
+                </span>
+              </div>
+              <p class="text-gray-600 mb-4"><%= home.location %></p>
+              <p class="text-2xl font-bold text-red-500 mb-4">
+                ₹<%= home.price %> <span class="text-sm font-normal text-gray-500">/ night</span>
+              </p>
+              <p class="text-gray-700 leading-relaxed mb-6"><%= home.description %></p>
+              <div class="mb-6">
+                <% if (isFavourite) { %>
+                  <form action="/favourites/delete/<%= home.id %>" method="POST" class="inline">
+                    <button
+                      type="submit"
+                      class="bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 px-4 rounded-md text-sm font-medium transition duration-300"
+                    >
+                      Remove from Favourites
+                    </button>
+                  </form>
+                <% } else { %>
+                  <%- include('partials/favourite', { home: home }) %>
+                <% } %>
+              </div>
+            </div>
+
+            <div class="border-t border-gray-200 pt-5">
+              <h2 class="text-lg font-semibold text-gray-800 mb-3">Book This Stay</h2>
+              <form action="/bookings" method="POST" class="space-y-3">
+                <input type="hidden" name="homeId" value="<%= home.id %>" />
+                <div>
+                  <label class="block text-xs font-medium text-gray-600 mb-1">Guest Name</label>
+                  <input
+                    type="text"
+                    name="guestName"
+                    placeholder="Your full name"
+                    required
+                    class="w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
+                  />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-medium text-gray-600 mb-1">Check-in</label>
+                    <input
+                      type="date"
+                      name="checkIn"
+                      required
+                      class="w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-gray-600 mb-1">Check-out</label>
+                    <input
+                      type="date"
+                      name="checkOut"
+                      required
+                      class="w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-gray-600 mb-1">Guests</label>
+                  <input
+                    type="number"
+                    name="guests"
+                    min="1"
+                    max="16"
+                    value="1"
+                    required
+                    class="w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  class="w-full bg-red-500 hover:bg-red-600 text-white py-2.5 rounded-md font-semibold transition duration-300"
+                >
+                  Reserve Now
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
